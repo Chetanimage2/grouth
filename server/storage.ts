@@ -1,38 +1,56 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import {
+  contactRequests,
+  faqs,
+  features,
+  type InsertContactRequest,
+  type ContactRequest,
+  type Faq,
+  type Feature,
+  type InsertFaq,
+  type InsertFeature
+} from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Contact Requests
+  createContactRequest(request: InsertContactRequest): Promise<ContactRequest>;
+  
+  // FAQs
+  getFaqs(): Promise<Faq[]>;
+  createFaq(faq: InsertFaq): Promise<Faq>;
+  
+  // Features
+  getFeatures(): Promise<Feature[]>;
+  createFeature(feature: InsertFeature): Promise<Feature>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async createContactRequest(request: InsertContactRequest): Promise<ContactRequest> {
+    const [contact] = await db
+      .insert(contactRequests)
+      .values(request)
+      .returning();
+    return contact;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getFaqs(): Promise<Faq[]> {
+    return await db.select().from(faqs);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async createFaq(faq: InsertFaq): Promise<Faq> {
+    const [newFaq] = await db.insert(faqs).values(faq).returning();
+    return newFaq;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getFeatures(): Promise<Feature[]> {
+    return await db.select().from(features);
+  }
+
+  async createFeature(feature: InsertFeature): Promise<Feature> {
+    const [newFeature] = await db.insert(features).values(feature).returning();
+    return newFeature;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
