@@ -1,6 +1,7 @@
 import { useFaqs } from "@/hooks/use-content";
 import { NavigationSidebar } from "@/components/NavigationSidebar";
 import { ContactDialog } from "@/components/ContactDialog";
+import { TopNavbar, Footer } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -32,18 +33,21 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div className="min-h-screen bg-slate-50/50 flex flex-col">
+      <TopNavbar />
+      
+      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 w-full">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
           
           {/* LEFT SIDEBAR - Sticky Navigation */}
           <aside className="hidden lg:block lg:w-1/4 xl:w-1/5 shrink-0">
-            <NavigationSidebar />
+            <div className="sticky top-24">
+              <NavigationSidebar />
+            </div>
           </aside>
 
           {/* MAIN CONTENT AREA */}
           <main className="flex-1 min-w-0 space-y-16 pb-20">
-            
             {/* HERO SECTION */}
             <section id="hero" className="relative pt-8 lg:pt-0">
               <motion.div {...fadeIn} className="relative z-10">
@@ -86,7 +90,6 @@ export default function Home() {
                 className="mt-12 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 aspect-video relative group"
               >
                 {/* Unsplash image: Modern minimalist office/tech vibe */}
-                {/* <!-- modern office workspace clean desk tech --> */}
                 <img 
                   src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1600&h=900&fit=crop" 
                   alt="Modern Office" 
@@ -288,7 +291,6 @@ export default function Home() {
                         </AccordionContent>
                       </AccordionItem>
                     ))}
-                    {/* Fallback static FAQs if none in DB yet */}
                     {!faqs?.length && [
                       { q: "Can you remove negative Amazon reviews?", a: "We use TOS-compliant methods to petition for the removal of reviews that violate platform policies." },
                       { q: "How long does a brand audit take?", a: "Typically 2-3 business days for a comprehensive report." },
@@ -307,7 +309,6 @@ export default function Home() {
                 )}
               </div>
             </section>
-            
           </main>
         </div>
       </div>
@@ -319,20 +320,7 @@ export default function Home() {
          </ContactDialog>
       </div>
 
-      {/* Footer CTA */}
-      <footer className="bg-primary py-16 text-center text-white mt-12 mb-16 lg:mb-0">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Elevate Your Brand Perception Today</h2>
-          <p className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto">
-            Don't let negative sentiment hold you back. Take control of your narrative with our enterprise-grade tools.
-          </p>
-          <ContactDialog>
-            <Button size="lg" variant="secondary" className="rounded-full h-14 px-8 text-primary font-bold shadow-xl hover:bg-white transition-colors">
-              Get Your Free Audit
-            </Button>
-          </ContactDialog>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
