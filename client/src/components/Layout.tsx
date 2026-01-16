@@ -1,119 +1,147 @@
-import { Link } from "wouter";
-import { NavigationSidebar } from "./NavigationSidebar";
+import { Link, useLocation } from "wouter";
 import { ContactDialog } from "./ContactDialog";
 import { Button } from "@/components/ui/button";
 import { 
   Github, 
   Twitter, 
   Linkedin, 
-  Mail,
-  ExternalLink
+  Menu,
+  X
 } from "lucide-react";
+import { useState } from "react";
 
 export function TopNavbar() {
+  const [location] = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: "/ecommerce", label: "E-commerce" },
+    { href: "/reputation", label: "Reputation" },
+    { href: "/affiliate", label: "Affiliate" },
+    { href: "/about", label: "About" },
+  ];
+
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 w-full border-b-2 border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">G</div>
-            <span className="text-xl font-bold font-display tracking-tight text-slate-900">GrowthExa</span>
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200 group-hover:rotate-6 transition-transform">G</div>
+            <span className="text-2xl font-bold font-display tracking-tight text-slate-900">GrowthExa</span>
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#marketplace" className="text-sm font-medium text-slate-600 hover:text-primary transition-colors">E-commerce</a>
-            <a href="#sentiment" className="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Reputation</a>
-            <a href="#ecosystem" className="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Affiliate</a>
-            <a href="#faq" className="text-sm font-medium text-slate-600 hover:text-primary transition-colors">About</a>
+          <div className="hidden md:flex items-center gap-10">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.href} 
+                href={link.href} 
+                className={`text-sm font-bold transition-colors ${location === link.href ? 'text-blue-600' : 'text-slate-500 hover:text-blue-600'}`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {/* CTA */}
-          <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
             <ContactDialog>
-              <Button size="sm" className="rounded-full px-5 h-9">Audit My Brand</Button>
+              <Button size="lg" className="rounded-full px-8 h-12 bg-slate-900 hover:bg-slate-800 text-white font-bold">Audit My Brand</Button>
             </ContactDialog>
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button className="md:hidden p-2 text-slate-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden border-t-2 border-slate-100 bg-white p-4 space-y-4 shadow-xl">
+          {navLinks.map((link) => (
+            <Link 
+              key={link.href} 
+              href={link.href} 
+              className="block text-lg font-bold text-slate-700 py-2 px-4 rounded-xl hover:bg-slate-50"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <ContactDialog>
+            <Button className="w-full rounded-xl h-14 bg-blue-600 font-bold" onClick={() => setIsMenuOpen(false)}>Audit My Brand</Button>
+          </ContactDialog>
+        </div>
+      )}
     </nav>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="w-full bg-white border-t border-slate-200 pt-16 pb-8">
+    <footer className="w-full bg-slate-50 border-t-2 border-slate-200 pt-20 pb-12 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Company Info */}
-          <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">G</div>
-              <span className="text-xl font-bold font-display tracking-tight text-slate-900">GrowthExa</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+          <div className="space-y-8">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200">G</div>
+              <span className="text-2xl font-bold font-display tracking-tight text-slate-900">GrowthExa</span>
             </Link>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-xs">
+            <p className="text-slate-500 text-base leading-relaxed">
               Empowering boutique e-commerce brands with enterprise-grade reputation management and sentiment analysis tools.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="p-2 rounded-full bg-slate-50 text-slate-400 hover:text-primary hover:bg-slate-100 transition-all">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-2 rounded-full bg-slate-50 text-slate-400 hover:text-primary hover:bg-slate-100 transition-all">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-2 rounded-full bg-slate-50 text-slate-400 hover:text-primary hover:bg-slate-100 transition-all">
-                <Github className="w-5 h-5" />
-              </a>
+              {[Twitter, Linkedin, Github].map((Icon, i) => (
+                <a key={i} href="#" className="w-10 h-10 rounded-xl bg-white border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-200 transition-all shadow-sm">
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Services */}
           <div>
-            <h3 className="font-bold text-slate-900 mb-6">Services</h3>
+            <h3 className="font-bold text-slate-900 text-lg mb-8 uppercase tracking-widest">Services</h3>
             <ul className="space-y-4">
-              <li><a href="#marketplace" className="text-sm text-slate-500 hover:text-primary transition-colors">Marketplace Optimization</a></li>
-              <li><a href="#sentiment" className="text-sm text-slate-500 hover:text-primary transition-colors">Sentiment Analysis</a></li>
-              <li><a href="#brand-safety" className="text-sm text-slate-500 hover:text-primary transition-colors">Brand Safety</a></li>
-              <li><a href="#details" className="text-sm text-slate-500 hover:text-primary transition-colors">Growth Ecosystem</a></li>
+              {['Marketplace Optimization', 'Sentiment Analysis', 'Brand Safety', 'Growth Ecosystem'].map((item) => (
+                <li key={item}><Link href="/" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">{item}</Link></li>
+              ))}
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h3 className="font-bold text-slate-900 mb-6">Company</h3>
+            <h3 className="font-bold text-slate-900 text-lg mb-8 uppercase tracking-widest">Company</h3>
             <ul className="space-y-4">
-              <li><a href="#" className="text-sm text-slate-500 hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#" className="text-sm text-slate-500 hover:text-primary transition-colors">Case Studies</a></li>
-              <li><a href="#" className="text-sm text-slate-500 hover:text-primary transition-colors">Careers</a></li>
-              <li><a href="#" className="text-sm text-slate-500 hover:text-primary transition-colors">Contact</a></li>
+              {['About Us', 'Case Studies', 'Careers', 'Contact'].map((item) => (
+                <li key={item}><a href="#" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">{item}</a></li>
+              ))}
             </ul>
           </div>
 
-          {/* Newsletter */}
           <div>
-            <h3 className="font-bold text-slate-900 mb-6">Stay Updated</h3>
-            <p className="text-sm text-slate-500 mb-4">Get the latest insights on e-commerce reputation.</p>
-            <div className="flex gap-2">
+            <h3 className="font-bold text-slate-900 text-lg mb-8 uppercase tracking-widest">Newsletter</h3>
+            <p className="text-slate-500 mb-6">Get the latest insights on e-commerce reputation.</p>
+            <div className="flex gap-2 p-1 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus-within:border-blue-200 transition-all">
               <input 
                 type="email" 
                 placeholder="Email address" 
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm h-9 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                className="flex-1 bg-transparent border-0 px-4 py-3 text-sm focus:outline-none"
               />
-              <Button size="sm" className="rounded-lg h-9">Join</Button>
+              <Button size="sm" className="rounded-xl bg-blue-600 hover:bg-blue-700 h-10 px-6 font-bold">Join</Button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-slate-400">
-            © {new Date().getFullYear()} GrowthExa. All rights reserved.
+        <div className="pt-12 border-t-2 border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-sm font-bold text-slate-400">
+            © {new Date().getFullYear()} GrowthExa. Built for scaling brands.
           </p>
-          <div className="flex gap-8">
-            <a href="#" className="text-xs text-slate-400 hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="text-xs text-slate-400 hover:text-primary transition-colors">Terms of Service</a>
-            <a href="#" className="text-xs text-slate-400 hover:text-primary transition-colors">Cookie Policy</a>
+          <div className="flex gap-10">
+            {['Privacy', 'Terms', 'Cookies'].map((item) => (
+              <a key={item} href="#" className="text-sm font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">{item}</a>
+            ))}
           </div>
         </div>
       </div>
