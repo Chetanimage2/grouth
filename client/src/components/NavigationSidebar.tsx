@@ -22,14 +22,14 @@ export function NavigationSidebar({ className, items, title = "Management Hub" }
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.4 }}
-        className="overflow-hidden border-2 border-slate-300 rounded-[32px] bg-white p-2"
+        className="overflow-hidden border-2 border-slate-300 rounded-[40px] bg-white p-3"
       >
-        <div className="px-4 py-6 mb-2">
-          <h2 className="font-display font-bold text-sm text-slate-900 tracking-tight uppercase">{title}</h2>
-          <div className="h-0.5 w-8 bg-blue-600 mt-2 rounded-full" />
+        <div className="px-6 py-8 mb-2">
+          <h2 className="font-display font-bold text-base text-slate-900 tracking-tight uppercase">{title}</h2>
+          <div className="h-1 w-10 bg-blue-600 mt-3 rounded-full" />
         </div>
         
-        <nav className="space-y-1">
+        <nav className="space-y-2 p-2">
           {items.map((item) => (
             <ScrollLink
               key={item.id}
@@ -38,19 +38,19 @@ export function NavigationSidebar({ className, items, title = "Management Hub" }
               smooth={true}
               offset={-80}
               duration={500}
-              activeClass="bg-blue-50 text-blue-600 font-semibold"
-              className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[13px] font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-all cursor-pointer group select-none"
+              activeClass="bg-blue-50 text-blue-600 font-bold border-2 border-blue-100 shadow-sm"
+              className="flex items-center gap-4 px-6 py-4 rounded-[24px] text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-900 border-2 border-transparent transition-all cursor-pointer group select-none"
             >
-              <item.icon size={16} className="group-hover:text-blue-600 transition-colors" />
+              <item.icon size={18} className="group-hover:text-blue-600 transition-colors" />
               <span>{item.label}</span>
             </ScrollLink>
           ))}
         </nav>
 
-        <div className="px-4 py-6 mt-4">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 w-fit">
-            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Live Status</span>
+        <div className="px-6 py-8 mt-4 border-t-2 border-slate-100">
+          <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-slate-50 border-2 border-slate-200 w-fit">
+            <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">System Live</span>
           </div>
         </div>
       </motion.div>

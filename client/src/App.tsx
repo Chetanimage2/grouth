@@ -7,8 +7,9 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import { PageLayout } from "@/components/Layout";
 import { motion } from "framer-motion";
-import { ArrowRight, BarChart3, ShieldCheck, Globe, Star, Zap, MessageSquare, TrendingUp, Users, Briefcase, Lock, FileText, Heart, ShieldAlert, BadgeCheck, Search, Database } from "lucide-react";
+import { ArrowRight, BarChart3, ShieldCheck, Globe, Star, Zap, MessageSquare, TrendingUp, Users, Briefcase, Lock, FileText, Heart, ShieldAlert, BadgeCheck, Search, Database, Mail, Phone, MapPin, Linkedin, Twitter, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 const ContentPage = ({ title, subtitle, icon: Icon, color, sections, sidebarItems, sidebarTitle }: any) => (
   <PageLayout sidebarItems={sidebarItems} sidebarTitle={sidebarTitle}>
@@ -48,31 +49,166 @@ const ContentPage = ({ title, subtitle, icon: Icon, color, sections, sidebarItem
 );
 
 const CaseStudiesPage = () => {
+  const [selectedStudy, setSelectedStudy] = useState<any>(null);
   const items = [
     { id: "results", label: "Client Results", icon: TrendingUp },
     { id: "industry", label: "By Industry", icon: Globe },
     { id: "metrics", label: "Performance Metrics", icon: BarChart3 }
   ];
+
+  const studies = [
+    { 
+      id: "lumina",
+      title: "Lumina Beauty Expansion", 
+      result: "+45% Revenue", 
+      desc: "Buy box defense strategy for high-end skincare.",
+      content: "Lumina Beauty faced aggressive grey-market sellers. Our automated IP enforcement protocols successfully removed 98% of unauthorized listings within the first month.",
+      stats: ["98% IP Protection", "45% Revenue Lift", "2.1x Conversion"]
+    },
+    { 
+      id: "evergreen",
+      title: "Evergreen Global Launch", 
+      result: "92% Sentiment", 
+      desc: "Multi-market reputation scaling across EU and US.",
+      content: "Evergreen needed a unified voice. Our multi-language sentiment engine synchronized responses across 5 languages, maintaining a 4.8+ rating globally.",
+      stats: ["5 Languages", "92% Sentiment", "4.8 Global Rating"]
+    }
+  ];
+
+  if (selectedStudy) {
+    return (
+      <PageLayout sidebarItems={items} sidebarTitle="Success Hub">
+        <Button variant="ghost" onClick={() => setSelectedStudy(null)} className="mb-8 font-bold">
+          <ArrowRight className="mr-2 rotate-180" size={14} /> Back to Results
+        </Button>
+        <div className="space-y-8">
+          <h1 className="text-4xl font-bold text-slate-900 tracking-tight">{selectedStudy.title}</h1>
+          <p className="text-xl text-slate-500 leading-relaxed">{selectedStudy.content}</p>
+          <div className="grid sm:grid-cols-3 gap-6">
+            {selectedStudy.stats.map((stat: string, i: number) => (
+              <div key={i} className="p-6 rounded-3xl bg-blue-50 border-2 border-blue-100 text-center">
+                <p className="text-xl font-bold text-blue-600">{stat}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
+
   return (
     <PageLayout sidebarItems={items} sidebarTitle="Success Hub">
       <div id="results" className="mb-16">
         <h1 className="text-4xl font-bold text-slate-900 mb-4 tracking-tight">Case Studies</h1>
-        <p className="text-slate-500 max-w-xl">Real results from boutique brands.</p>
+        <p className="text-slate-500 max-w-xl font-medium">Real results from boutique brands engineering success with GrowthExa.</p>
       </div>
-      <div className="grid gap-12">
-        {[
-          { title: "Lumina Beauty Expansion", result: "+45% Revenue", desc: "Buy box defense strategy." },
-          { title: "Evergreen Global Launch", result: "92% Sentiment", desc: "Multi-market reputation scaling." }
-        ].map((caseStudy, i) => (
+      <div className="grid gap-8">
+        {studies.map((caseStudy, i) => (
           <div key={i} className="group p-8 rounded-[32px] border-2 border-slate-200 bg-white hover:shadow-xl transition-all">
             <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">{caseStudy.title}</h3>
             <p className="text-sm text-slate-500 mb-6">{caseStudy.desc}</p>
             <div className="flex justify-between items-center pt-6 border-t-2 border-slate-100">
               <span className="text-blue-600 font-bold">{caseStudy.result}</span>
-              <Button variant="ghost" size="sm" className="font-bold">View <ArrowRight size={14} /></Button>
+              <Button onClick={() => setSelectedStudy(caseStudy)} variant="ghost" size="sm" className="font-bold">View Detailed Analysis <ArrowRight size={14} className="ml-1" /></Button>
             </div>
           </div>
         ))}
+      </div>
+    </PageLayout>
+  );
+};
+
+const AboutPage = () => {
+  const items = [
+    { id: "mission", label: "Our Mission", icon: Heart },
+    { id: "team", label: "Executive Team", icon: Users },
+    { id: "ai", label: "AI Infrastructure", icon: Zap }
+  ];
+  return (
+    <PageLayout sidebarItems={items} sidebarTitle="GrowthExa">
+      <div id="mission" className="mb-20">
+        <h1 className="text-4xl font-bold text-slate-900 mb-6 tracking-tight leading-none">About GrowthExa</h1>
+        <p className="text-lg text-slate-500 max-w-2xl leading-relaxed mb-10 font-medium">
+          We combine boutique white-glove service with enterprise AI to protect the world's most promising e-commerce brands.
+        </p>
+        <div className="p-10 rounded-[32px] bg-slate-900 text-white relative overflow-hidden border-2 border-slate-800">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl" />
+          <h2 className="text-2xl font-bold mb-4 relative z-10">Our Mission</h2>
+          <p className="text-slate-400 relative z-10 leading-relaxed text-sm">
+            To democratize high-level reputation tools, giving independent retailers the same defensive capabilities as global conglomerates. We believe in authenticity, data precision, and sustainable scaling through trust.
+          </p>
+        </div>
+      </div>
+
+      <div id="team" className="mb-20">
+        <h2 className="text-3xl font-bold text-slate-900 mb-8 tracking-tight">Executive Leadership</h2>
+        <div className="grid sm:grid-cols-2 gap-8">
+          {[
+            { name: "Marcus Thorne", role: "CEO & Founder", bio: "Former VP of Brand Strategy at Sephora.", img: "https://i.pravatar.cc/150?u=marcus" },
+            { name: "Sarah Chen", role: "Chief Data Officer", bio: "NLP specialist with 12+ years in retail AI.", img: "https://i.pravatar.cc/150?u=sarah" },
+            { name: "Jameson Blake", role: "Head of Strategy", bio: "Ex-Amazon policy enforcement lead.", img: "https://i.pravatar.cc/150?u=jameson" },
+            { name: "Elena Rossi", role: "Customer Success", bio: "Advocate for luxury brand integrity.", img: "https://i.pravatar.cc/150?u=elena" }
+          ].map((member, i) => (
+            <div key={i} className="p-8 rounded-[32px] border-2 border-slate-200 bg-white group hover:border-blue-200 transition-all">
+              <img src={member.img} className="w-16 h-16 rounded-2xl mb-6 shadow-lg grayscale group-hover:grayscale-0 transition-all" alt={member.name} />
+              <h3 className="text-lg font-bold text-slate-900">{member.name}</h3>
+              <p className="text-blue-600 text-xs font-bold mb-4">{member.role}</p>
+              <p className="text-slate-500 text-xs leading-relaxed font-medium">{member.bio}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="ai" className="p-10 rounded-[32px] border-2 border-slate-200 bg-slate-50/50">
+        <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-blue-100"><Zap size={20} /></div>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Proprietary AI Engine</h2>
+        <p className="text-sm text-slate-500 leading-relaxed font-medium">
+          Our core infrastructure is built on custom deep-learning models specifically trained on retail sentiment patterns. Unlike generic AI, we understand the nuances of boutique customer feedback.
+        </p>
+      </div>
+    </PageLayout>
+  );
+};
+
+const ContactPage = () => {
+  const items = [
+    { id: "direct", label: "Contact Info", icon: Phone },
+    { id: "location", label: "Headquarters", icon: MapPin },
+    { id: "social", label: "Follow Us", icon: Github }
+  ];
+  return (
+    <PageLayout sidebarItems={items} sidebarTitle="Connect">
+      <div id="direct" className="mb-16">
+        <h1 className="text-4xl font-bold text-slate-900 mb-6 tracking-tight leading-none">Contact Us</h1>
+        <p className="text-lg text-slate-500 max-w-2xl leading-relaxed mb-10 font-medium">
+          Ready to scale with trust? Our strategists are standing by to audit your brand.
+        </p>
+        <div className="grid gap-6">
+          <div className="p-8 rounded-[32px] border-2 border-slate-200 bg-white flex items-center gap-6">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border-2 border-blue-100"><Mail size={20} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Email Us</p>
+              <p className="text-lg font-bold text-slate-900">strategist@growthexa.com</p>
+            </div>
+          </div>
+          <div className="p-8 rounded-[32px] border-2 border-slate-200 bg-white flex items-center gap-6">
+            <div className="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center border-2 border-green-100"><Phone size={20} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Call Us</p>
+              <p className="text-lg font-bold text-slate-900">+1 (800) GROWTH-EXA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="location" className="p-10 rounded-[32px] border-2 border-slate-200 bg-slate-50/50">
+        <div className="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-6"><MapPin size={20} /></div>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Global Headquarters</h2>
+        <p className="text-sm text-slate-500 leading-relaxed font-medium">
+          77 Tech Corridor, Building B<br />
+          London, EC2A 4NE<br />
+          United Kingdom
+        </p>
       </div>
     </PageLayout>
   );
@@ -88,19 +224,20 @@ const CareersPage = () => {
     <PageLayout sidebarItems={items} sidebarTitle="Talent Portal">
       <div id="openings" className="mb-16">
         <h1 className="text-4xl font-bold text-slate-900 mb-4 tracking-tight">Careers</h1>
-        <p className="text-slate-500">Build the future of brand trust.</p>
+        <p className="text-slate-500 font-medium">Build the future of brand trust with our remote-first team.</p>
       </div>
       <div className="space-y-6">
         {[
-          { role: "Senior Frontend Engineer", dept: "Engineering" },
-          { role: "Reputation Strategist", dept: "Strategy" }
+          { role: "Senior Frontend Engineer", dept: "Engineering", type: "Remote" },
+          { role: "Reputation Strategist", dept: "Strategy", type: "London/Remote" },
+          { role: "NLP Data Scientist", dept: "AI Lab", type: "Remote" }
         ].map((job, i) => (
-          <div key={i} className="p-6 rounded-[24px] border-2 border-slate-200 bg-slate-50/50 flex justify-between items-center group">
+          <div key={i} className="p-8 rounded-[32px] border-2 border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row justify-between sm:items-center group hover:bg-white hover:border-blue-200 transition-all gap-6">
             <div>
-              <h3 className="font-bold text-slate-900">{job.role}</h3>
-              <p className="text-xs text-slate-500">{job.dept}</p>
+              <h3 className="text-lg font-bold text-slate-900">{job.role}</h3>
+              <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">{job.dept} • {job.type}</p>
             </div>
-            <Button size="sm" variant="outline" className="rounded-xl font-bold text-xs">Apply</Button>
+            <Button size="lg" variant="outline" className="rounded-2xl font-bold text-sm px-8">Apply Position</Button>
           </div>
         ))}
       </div>
@@ -116,7 +253,7 @@ const LegalPage = ({ title, content, sidebarItems, sidebarTitle }: any) => (
         {content.map((section: any, i: number) => (
           <div key={i} id={section.id} className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900">{section.title}</h2>
-            <p className="text-slate-600 leading-relaxed text-sm">{section.text}</p>
+            <p className="text-slate-600 leading-relaxed text-sm font-medium">{section.text}</p>
           </div>
         ))}
       </div>
@@ -135,10 +272,10 @@ function Router() {
           icon={Globe} 
           sidebarTitle="Store Ops"
           sidebarItems={[{id:"buybox",label:"Buy Box",icon:Lock},{id:"inventory",label:"Inventory",icon:Database}]}
-          subtitle="Strategic optimization for boutique retailers." 
+          subtitle="Strategic optimization for boutique retailers on global marketplaces." 
           sections={[
-            { id: "buybox", title: "Buy Box Defense", icon: ShieldAlert, content: "Maintain your revenue share.", bullets: ["Automation", "Alerts"] },
-            { id: "inventory", title: "Inventory Integrity", icon: Search, content: "Protect supply chain value.", bullets: ["Monitoring", "Compliance"] }
+            { id: "buybox", title: "Buy Box Defense", icon: ShieldAlert, content: "Aggressive removal of grey-market hijackers to protect your primary revenue stream.", bullets: ["Real-time Detection", "Automated Removal"] },
+            { id: "inventory", title: "Inventory Integrity", icon: Search, content: "Ensuring your supply chain data matches platform expectations perfectly.", bullets: ["Compliance Tracking", "Stock Sentiment"] }
           ]} 
         />
       </Route>
@@ -149,10 +286,10 @@ function Router() {
           icon={MessageSquare} 
           sidebarTitle="Narrative"
           sidebarItems={[{id:"sentiment",label:"Sentiment",icon:Zap},{id:"proof",label:"Social Proof",icon:BadgeCheck}]}
-          subtitle="Protect your brand narrative." 
+          subtitle="Enterprise sentiment defense for boutique narrative control." 
           sections={[
-            { id: "sentiment", title: "Sentiment Engine", icon: Zap, content: "AI processes billions of signals.", bullets: ["Real-time", "Accurate"] },
-            { id: "proof", title: "Social Proof", icon: Users, content: "Curate authentic feedback.", bullets: ["Verification", "Aggregation"] }
+            { id: "sentiment", title: "Sentiment Engine", icon: Zap, content: "Our custom NLP processes billions of signals to identify and neutralize attacks.", bullets: ["Emotion Indexing", "Anomaly Alerts"] },
+            { id: "proof", title: "Social Proof", icon: Users, content: "Curating a deep library of authentic, verified customer feedback.", bullets: ["Proof Harvesting", "Buyer Validation"] }
           ]} 
         />
       </Route>
@@ -163,23 +300,25 @@ function Router() {
           icon={Users} 
           sidebarTitle="Partner Hub"
           sidebarItems={[{id:"compliance",label:"Compliance",icon:FileText},{id:"fraud",label:"Fraud",icon:ShieldCheck}]}
-          subtitle="Consistency across partner network." 
+          subtitle="Maintaining aesthetic integrity across your entire creator network." 
           sections={[
-            { id: "compliance", title: "Creator Compliance", icon: FileText, content: "Aesthetic integrity.", bullets: ["Visual AI", "Tracking"] },
-            { id: "fraud", title: "Fraud Prevention", icon: Lock, content: "Identify coupon hijacking.", bullets: ["Protection", "Margins"] }
+            { id: "compliance", title: "Creator Compliance", icon: FileText, content: "Visual AI ensures influencers represent your brand's luxury aesthetic perfectly.", bullets: ["Visual Compliance", "Tag Tracking"] },
+            { id: "fraud", title: "Fraud Prevention", icon: Lock, content: "Identifying coupon hijacking and bot-driven commissions in real-time.", bullets: ["Margin Shield", "Bot Filtering"] }
           ]} 
         />
       </Route>
       <Route path="/case-studies" component={CaseStudiesPage} />
+      <Route path="/about" component={AboutPage} />
       <Route path="/careers" component={CareersPage} />
+      <Route path="/contact" component={ContactPage} />
       <Route path="/privacy">
         <LegalPage 
           title="Privacy Policy" 
           sidebarTitle="Legal"
           sidebarItems={[{id:"collection",label:"Data Collection",icon:Database},{id:"usage",label:"Data Usage",icon:ShieldCheck}]}
           content={[
-            { id: "collection", title: "Data Collection", text: "We collect only the necessary sentiment data to protect your brand." },
-            { id: "usage", title: "Data Usage", text: "We do not sell data to third parties. All signals are encrypted." }
+            { id: "collection", title: "Data Collection", text: "We collect only necessary sentiment signals. All brand data is encrypted at rest and in transit." },
+            { id: "usage", title: "Data Usage", text: "Your brand's data is never sold. It is used exclusively to train your custom reputation model." }
           ]} 
         />
       </Route>
@@ -189,22 +328,8 @@ function Router() {
           sidebarTitle="Legal"
           sidebarItems={[{id:"usage",label:"Fair Usage",icon:Star},{id:"liability",label:"Liability",icon:ShieldAlert}]}
           content={[
-            { id: "usage", title: "Fair Usage", text: "Users must adhere to platform TOS while using our tools." },
-            { id: "liability", title: "Liability", text: "GrowthExa is not responsible for platform-specific penalties." }
-          ]} 
-        />
-      </Route>
-      <Route path="/about">
-        <ContentPage 
-          title="About" 
-          color="slate" 
-          icon={Briefcase} 
-          sidebarTitle="GrowthExa"
-          sidebarItems={[{id:"mission",label:"Our Mission",icon:Heart},{id:"ai",label:"Proprietary AI",icon:Zap}]}
-          subtitle="Enterprise tools for boutiques." 
-          sections={[
-            { id: "mission", title: "Our Mission", icon: Heart, content: "Scaling the next generation.", bullets: ["Trust", "Scale"] },
-            { id: "ai", title: "Proprietary AI", icon: Zap, content: "Custom retail NLP models.", bullets: ["Precision", "Data"] }
+            { id: "usage", title: "Fair Usage", text: "GrowthExa must be used in accordance with platform policies. No malicious counter-attacks permitted." },
+            { id: "liability", title: "Liability", text: "Users are responsible for their final response decisions. GrowthExa provides strategy suggestions." }
           ]} 
         />
       </Route>
