@@ -18,6 +18,7 @@ export function TopNavbar() {
     { href: "/ecommerce", label: "E-commerce" },
     { href: "/reputation", label: "Reputation" },
     { href: "/affiliate", label: "Affiliate" },
+    { href: "/case-studies", label: "Case Studies" },
     { href: "/about", label: "About" },
   ];
 
@@ -25,13 +26,11 @@ export function TopNavbar() {
     <nav className="sticky top-0 z-50 w-full border-b-2 border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200 group-hover:rotate-6 transition-transform">G</div>
             <span className="text-2xl font-bold font-display tracking-tight text-slate-900">GrowthExa</span>
           </Link>
 
-          {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link 
@@ -44,21 +43,18 @@ export function TopNavbar() {
             ))}
           </div>
 
-          {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
             <ContactDialog>
               <Button size="lg" className="rounded-full px-8 h-12 bg-slate-900 hover:bg-slate-800 text-white font-bold">Audit My Brand</Button>
             </ContactDialog>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button className="md:hidden p-2 text-slate-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden border-t-2 border-slate-100 bg-white p-4 space-y-4 shadow-xl">
           {navLinks.map((link) => (
@@ -114,9 +110,10 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-slate-900 text-lg mb-8 uppercase tracking-widest">Company</h3>
             <ul className="space-y-4">
-              {['About Us', 'Case Studies', 'Careers', 'Contact'].map((item) => (
-                <li key={item}><a href="#" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">{item}</a></li>
-              ))}
+              <li><Link href="/about" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">About Us</Link></li>
+              <li><Link href="/case-studies" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">Case Studies</Link></li>
+              <li><a href="#" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">Careers</a></li>
+              <li><a href="#" className="text-slate-500 hover:text-blue-600 font-medium transition-colors">Contact</a></li>
             </ul>
           </div>
 
