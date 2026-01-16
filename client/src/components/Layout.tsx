@@ -8,7 +8,13 @@ import {
   Menu,
   X
 } from "lucide-react";
-import { useState } from "react";
+import { useState, ReactNode } from "react";
+import { NavigationSidebar } from "./NavigationSidebar";
+
+interface LayoutProps {
+  children: ReactNode;
+  showSidebar?: boolean;
+}
 
 export function TopNavbar() {
   const [location] = useLocation();
@@ -101,9 +107,10 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-slate-900 text-xs mb-6 uppercase tracking-widest">Services</h3>
             <ul className="space-y-3">
-              {['Marketplace Optimization', 'Sentiment Analysis', 'Brand Safety', 'Growth Ecosystem'].map((item) => (
-                <li key={item}><Link href="/" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">{item}</Link></li>
-              ))}
+              <li><Link href="/ecommerce" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Marketplace Optimization</Link></li>
+              <li><Link href="/reputation" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Sentiment Analysis</Link></li>
+              <li><Link href="/brand-safety" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Brand Safety</Link></li>
+              <li><Link href="/ecommerce" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Growth Ecosystem</Link></li>
             </ul>
           </div>
 
@@ -112,8 +119,8 @@ export function Footer() {
             <ul className="space-y-3">
               <li><Link href="/about" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">About Us</Link></li>
               <li><Link href="/case-studies" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Case Studies</Link></li>
-              <li><a href="#" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Careers</a></li>
-              <li><a href="#" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Contact</a></li>
+              <li><Link href="/careers" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Careers</Link></li>
+              <li><Link href="/about" className="text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -136,12 +143,35 @@ export function Footer() {
             © {new Date().getFullYear()} GrowthExa. Scale with Trust.
           </p>
           <div className="flex gap-6">
-            {['Privacy', 'Terms', 'Cookies'].map((item) => (
-              <a key={item} href="#" className="text-[10px] font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">{item}</a>
-            ))}
+            <Link href="/privacy" className="text-[10px] font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">Privacy</Link>
+            <Link href="/terms" className="text-[10px] font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">Terms</Link>
+            <a href="#" className="text-[10px] font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">Cookies</a>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+export function PageLayout({ children, showSidebar = true }: LayoutProps) {
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      <TopNavbar />
+      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 w-full">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+          {showSidebar && (
+            <aside className="hidden lg:block lg:w-56 xl:w-64 shrink-0">
+              <div className="sticky top-24">
+                <NavigationSidebar />
+              </div>
+            </aside>
+          )}
+          <main className="flex-1 min-w-0">
+            {children}
+          </main>
+        </div>
+      </div>
+      <Footer />
+    </div>
   );
 }
