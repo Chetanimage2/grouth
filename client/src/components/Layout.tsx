@@ -8,12 +8,22 @@ import {
   Menu,
   X
 } from "lucide-react";
-import { useState, ReactNode } from "react";
+import { useState, ReactNode, useEffect } from "react";
 import { NavigationSidebar } from "./NavigationSidebar";
 
 interface LayoutProps {
   children: ReactNode;
   showSidebar?: boolean;
+  sidebarItems?: any[];
+  sidebarTitle?: string;
+}
+
+export function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
 }
 
 export function TopNavbar() {
@@ -84,7 +94,7 @@ export function TopNavbar() {
 
 export function Footer() {
   return (
-    <footer className="w-full bg-slate-50 border-t border-slate-200 pt-16 pb-8 mt-16">
+    <footer className="w-full bg-slate-50 border-t border-slate-300 pt-16 pb-8 mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6">
@@ -97,7 +107,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               {[Twitter, Linkedin, Github].map((Icon, i) => (
-                <a key={i} href="#" className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-200 transition-all shadow-sm">
+                <a key={i} href="#" className="w-8 h-8 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-200 transition-all shadow-sm">
                   <Icon size={16} />
                 </a>
               ))}
@@ -127,7 +137,7 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-slate-900 text-xs mb-6 uppercase tracking-widest">Newsletter</h3>
             <p className="text-sm text-slate-500 mb-4">Insights for scaling boutique brands.</p>
-            <div className="flex gap-2 p-1 bg-white border border-slate-200 rounded-xl shadow-sm focus-within:border-blue-200 transition-all">
+            <div className="flex gap-2 p-1 bg-white border border-slate-300 rounded-xl shadow-sm focus-within:border-blue-200 transition-all">
               <input 
                 type="email" 
                 placeholder="Email address" 
@@ -138,7 +148,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-slate-300 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs font-semibold text-slate-400">
             © {new Date().getFullYear()} GrowthExa. Scale with Trust.
           </p>
@@ -153,16 +163,17 @@ export function Footer() {
   );
 }
 
-export function PageLayout({ children, showSidebar = true }: LayoutProps) {
+export function PageLayout({ children, showSidebar = true, sidebarItems = [], sidebarTitle }: LayoutProps) {
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      <ScrollToTop />
       <TopNavbar />
       <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 w-full">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
           {showSidebar && (
             <aside className="hidden lg:block lg:w-56 xl:w-64 shrink-0">
               <div className="sticky top-24">
-                <NavigationSidebar />
+                <NavigationSidebar items={sidebarItems} title={sidebarTitle} />
               </div>
             </aside>
           )}
